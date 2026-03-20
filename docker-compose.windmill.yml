@@ -1,0 +1,28 @@
+services:
+  windmill_server:
+    image: ghcr.io/windmill-labs/windmill:main
+    restart: unless-stopped
+    env_file:
+      - .env.windmill
+    ports:
+      - "${WINDMILL_PORT:-8000}:8000"
+    environment:
+      DATABASE_URL: ${WINDMILL_DATABASE_URL}
+      WM_BASE_URL: ${WM_BASE_URL}
+      WM_SERVER_SECRET: ${WM_SERVER_SECRET}
+      MODE: server
+
+  windmill_worker:
+    image: ghcr.io/windmill-labs/windmill:main
+    restart: unless-stopped
+    depends_on:
+      - windmill_server
+    env_file:
+      - .env.windmill
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      DATABASE_URL: ${WINDMILL_DATABASE_URL}
+      WM_BASE_URL: http://windmill_server:8000
+      WM_SERVER_SECRET: ${WM_SERVER_SECRET}
+      MODE: worker

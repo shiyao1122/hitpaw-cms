@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_shared_before_after_items",
+  "info": {
+    "displayName": "Before After Item"
+  },
+  "attributes": {
+    "beforeImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "afterImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "caption": {
+      "type": "string"
+    }
+  }
+}

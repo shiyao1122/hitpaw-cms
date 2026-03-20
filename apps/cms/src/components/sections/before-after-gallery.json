@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_sections_before_after_galleries",
+  "info": {
+    "displayName": "Before After Gallery"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.before-after-item"
+    }
+  }
+}

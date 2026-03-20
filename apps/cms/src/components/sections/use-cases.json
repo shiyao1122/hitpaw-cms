@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_sections_use_cases",
+  "info": {
+    "displayName": "Use Cases"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.use-case-item",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "collectionName": "components_shared_global_banners",
+  "info": {
+    "displayName": "Global Banner"
+  },
+  "attributes": {
+    "enabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "text": {
+      "type": "string"
+    },
+    "linkText": {
+      "type": "string"
+    },
+    "linkUrl": {
+      "type": "string"
+    },
+    "themeVariant": {
+      "type": "enumeration",
+      "enum": [
+        "default",
+        "promo",
+        "urgent",
+        "soft"
+      ],
+      "default": "default"
+    },
+    "startAt": {
+      "type": "datetime"
+    },
+    "endAt": {
+      "type": "datetime"
+    },
+    "closable": {
+      "type": "boolean",
+      "default": false
+    },
+    "showOnPages": {
+      "type": "json"
+    },
+    "hideOnPages": {
+      "type": "json"
+    }
+  }
+}

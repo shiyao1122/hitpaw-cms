@@ -1,0 +1,88 @@
+{
+  "collectionName": "components_shared_popup_configs",
+  "info": {
+    "displayName": "Popup Config"
+  },
+  "attributes": {
+    "enabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "primaryButtonText": {
+      "type": "string"
+    },
+    "primaryButtonLink": {
+      "type": "string"
+    },
+    "secondaryButtonText": {
+      "type": "string"
+    },
+    "secondaryButtonLink": {
+      "type": "string"
+    },
+    "triggerType": {
+      "type": "enumeration",
+      "enum": [
+        "delay",
+        "scroll",
+        "exit_intent",
+        "immediate"
+      ],
+      "default": "delay"
+    },
+    "triggerDelayMs": {
+      "type": "integer",
+      "default": 1200
+    },
+    "triggerScrollPercent": {
+      "type": "integer",
+      "default": 50
+    },
+    "frequency": {
+      "type": "enumeration",
+      "enum": [
+        "once",
+        "session",
+        "always"
+      ],
+      "default": "once"
+    },
+    "startAt": {
+      "type": "datetime"
+    },
+    "endAt": {
+      "type": "datetime"
+    },
+    "themeVariant": {
+      "type": "enumeration",
+      "enum": [
+        "default",
+        "promo",
+        "urgent",
+        "soft"
+      ],
+      "default": "default"
+    },
+    "showOnMobile": {
+      "type": "boolean",
+      "default": true
+    },
+    "showOnDesktop": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

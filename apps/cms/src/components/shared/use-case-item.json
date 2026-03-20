@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_shared_use_case_items",
+  "info": {
+    "displayName": "Use Case Item"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

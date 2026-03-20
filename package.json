@@ -1,0 +1,25 @@
+{
+  "name": "ai-headless-cms",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "dev:cms": "npm run develop --workspace @ai-headless-cms/cms",
+    "dev:web": "npm run dev --workspace @ai-headless-cms/web",
+    "test": "npm run test --workspace @ai-headless-cms/shared",
+    "typecheck": "npm run typecheck --workspace @ai-headless-cms/shared && npm run typecheck --workspace @ai-headless-cms/web && npm run typecheck --workspace @ai-headless-cms/automation"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  }
+}

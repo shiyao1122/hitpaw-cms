@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_sections_steps",
+  "info": {
+    "displayName": "Steps"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.step-item",
+      "required": true
+    }
+  }
+}

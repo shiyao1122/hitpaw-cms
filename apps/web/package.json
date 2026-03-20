@@ -1,0 +1,23 @@
+{
+  "name": "@ai-headless-cms/web",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@ai-headless-cms/shared": "0.1.0",
+    "nuxt": "^4.4.2",
+    "vue": "^3.5.30",
+    "vue-router": "^5.0.3"
+  },
+  "devDependencies": {
+    "@vue/language-core": "^3.1.1",
+    "vue-tsc": "^3.1.1"
+  }
+}

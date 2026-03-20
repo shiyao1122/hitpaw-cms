@@ -1,0 +1,92 @@
+services:
+  - type: web
+    name: hitpaw-cms
+    runtime: node
+    plan: starter
+    autoDeploy: true
+    buildCommand: npm install && npm run build --workspace @ai-headless-cms/cms
+    startCommand: npm run start --workspace @ai-headless-cms/cms
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        sync: false
+      - key: DATABASE_CLIENT
+        value: postgres
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
+      - key: DATABASE_SSL_REJECT_UNAUTHORIZED
+        value: "false"
+      - key: APP_KEYS
+        generateValue: true
+      - key: API_TOKEN_SALT
+        generateValue: true
+      - key: ADMIN_JWT_SECRET
+        generateValue: true
+      - key: TRANSFER_TOKEN_SALT
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: CMS_INTERNAL_TOKEN
+        generateValue: true
+
+  - type: web
+    name: hitpaw-web
+    runtime: node
+    plan: starter
+    autoDeploy: true
+    buildCommand: npm install && npm run build --workspace @ai-headless-cms/web
+    startCommand: npm run preview --workspace @ai-headless-cms/web -- --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: PORT
+        sync: false
+      - key: NUXT_PUBLIC_SITE_URL
+        sync: false
+      - key: NUXT_STRAPI_URL
+        sync: false
+      - key: NUXT_STRAPI_TOKEN
+        sync: false
+      - key: REVALIDATE_SECRET
+        sync: false
+
+  - type: web
+    name: hitpaw-windmill-server
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    dockerfilePath: ./deploy/render/windmill-server.Dockerfile
+    envVars:
+      - key: PORT
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: WM_BASE_URL
+        sync: false
+      - key: WM_SERVER_SECRET
+        generateValue: true
+      - key: MODE
+        value: server
+
+  - type: worker
+    name: hitpaw-windmill-worker
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    dockerfilePath: ./deploy/render/windmill-worker.Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: WM_BASE_URL
+        sync: false
+      - key: WM_SERVER_SECRET
+        sync: false
+      - key: MODE
+        value: worker

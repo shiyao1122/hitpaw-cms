@@ -1,0 +1,64 @@
+{
+  "collectionName": "components_sections_banner_inlines",
+  "info": {
+    "displayName": "Banner Inline"
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "badgeText": {
+      "type": "string"
+    },
+    "primaryButtonText": {
+      "type": "string"
+    },
+    "primaryButtonLink": {
+      "type": "string"
+    },
+    "secondaryButtonText": {
+      "type": "string"
+    },
+    "secondaryButtonLink": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "themeVariant": {
+      "type": "enumeration",
+      "enum": [
+        "default",
+        "promo",
+        "urgent",
+        "soft"
+      ],
+      "default": "default"
+    },
+    "layout": {
+      "type": "enumeration",
+      "enum": [
+        "horizontal",
+        "centered"
+      ],
+      "default": "horizontal"
+    },
+    "visibilityRule": {
+      "type": "enumeration",
+      "enum": [
+        "all",
+        "desktop",
+        "mobile"
+      ],
+      "default": "all"
+    }
+  }
+}

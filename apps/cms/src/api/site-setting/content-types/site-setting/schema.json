@@ -1,0 +1,86 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Site Setting"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "siteName": {
+      "type": "string",
+      "required": true,
+      "default": "AI Headless CMS"
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "logoDark": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "themeKey": {
+      "type": "enumeration",
+      "enum": [
+        "default",
+        "hitpaw-light",
+        "campaign-dark"
+      ],
+      "default": "hitpaw-light"
+    },
+    "headerNavigation": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.nav-link"
+    },
+    "footerNavigationGroups": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.footer-link-group"
+    },
+    "socialLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.social-link"
+    },
+    "footerCopyright": {
+      "type": "string"
+    },
+    "footerDisclaimer": {
+      "type": "richtext"
+    },
+    "defaultSeoImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "topBanner": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.global-banner"
+    },
+    "bottomBanner": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.global-banner"
+    },
+    "globalPopup": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.popup-config"
+    }
+  }
+}

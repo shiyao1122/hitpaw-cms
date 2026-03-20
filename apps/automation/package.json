@@ -1,0 +1,12 @@
+{
+  "name": "@ai-headless-cms/automation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-headless-cms/shared": "0.1.0"
+  }
+}
